@@ -1,0 +1,49 @@
+<div class="card">
+    <div class="card-header">
+        <h2>{{ esEdicion ? 'Editar Proveedor' : 'Nuevo Proveedor' }}</h2>
+    </div>
+
+    <div class="card-body">
+        <form [formGroup]="frmProveedor" (ngSubmit)="guardarProveedor()">
+            
+            <div class="mb-3">
+                <label for="p1empresa" class="form-label">Nombre de la Empresa</label>
+                <input type="text" id="p1empresa" class="form-control" formControlName="p1empresa" maxlength="100">
+                @if (frmProveedor.get('p1empresa')?.invalid && (frmProveedor.get('p1empresa')?.dirty || frmProveedor.get('p1empresa')?.touched)) {
+                    <div class="text-danger">El nombre de la empresa es obligatorio</div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="p1nombrecontacto" class="form-label">Nombre del Contacto</label>
+                <input type="text" id="p1nombrecontacto" class="form-control" formControlName="p1nombrecontacto" maxlength="100">
+                @if (frmProveedor.get('p1nombrecontacto')?.invalid && (frmProveedor.get('p1nombrecontacto')?.dirty || frmProveedor.get('p1nombrecontacto')?.touched)) {
+                    <div class="text-danger">El nombre del contacto es obligatorio</div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="p1telefono" class="form-label">Teléfono</label>
+                <input type="text" id="p1telefono" class="form-control" formControlName="p1telefono" maxlength="10">
+                @if (frmProveedor.get('p1telefono')?.invalid && (frmProveedor.get('p1telefono')?.dirty || frmProveedor.get('p1telefono')?.touched)) {
+                    <div class="text-danger">Ingrese un teléfono válido (Máx. 10 dígitos)</div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="p1email" class="form-label">Correo Electrónico</label>
+                <input type="email" id="p1email" class="form-control" formControlName="p1email" maxlength="100">
+                @if (frmProveedor.get('p1email')?.invalid && (frmProveedor.get('p1email')?.dirty || frmProveedor.get('p1email')?.touched)) {
+                    <div class="text-danger">Ingrese un correo electrónico válido</div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-secondary" (click)="salir()">Cancelar</button>
+                <button type="submit" class="btn btn-primary" [disabled]="frmProveedor.invalid">
+                    {{ esEdicion ? 'Guardar Cambios' : 'Registrar' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

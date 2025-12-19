@@ -1,0 +1,48 @@
+## APIproductos
+/APIproductos/node_modules
+
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+
+/FrontProductos/dist
+/FrontProductos/tmp
+/FrontProductos/out-tsc
+/FrontProductos/bazel-out
+
+# Node
+/node_modules
+/FrontProductos/node_modules
+/FrontProductos/npm-debug.log
+/FrontProductos/yarn-error.log
+
+# IDEs and editors
+/FrontProductos/.idea/
+/FrontProductos/.project
+/FrontProductos/.classpath
+/FrontProductos/.c9/
+*.launch
+/FrontProductos/.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db

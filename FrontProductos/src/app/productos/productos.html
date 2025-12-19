@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-between mb-3">
+    <h3>Inventario de Productos</h3>
+    <button class="btn btn-primary" (click)="nuevoProducto()">
+        <i class="bi bi-box-seam me-1"></i>
+        Nuevo Producto
+    </button>
+</div>
+
+<table class="table table-responsive table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (prod of listadoProductos; track prod.p2id; let i = $index) {
+        <tr>
+            <td class="text-center fw-bold">{{ i + 1 }}</td>
+            <td>
+                <span class="fw-bold d-block">{{ prod.p2nombreproducto }}</span>
+                <small class="text-muted">{{ prod.p2descripcion }}</small>
+            </td>
+            <td>{{ prod.p2preciounitario | currency }}</td>
+            <td [class.table-danger]="prod.p2stock! < 5" class="text-center fw-bold">
+                {{ prod.p2stock }}
+            </td>
+            <td class="text-success fw-bold">Activo</td>
+            <td class="text-center">
+                <button class="btn btn-info btn-sm me-1 text-white" (click)="retirarStock(prod.p2id!)" title="Retirar Stock">
+                    <i class="bi bi-cart-dash">Retirar</i>
+                </button>
+                <button class="btn btn-warning btn-sm me-1" (click)="editarProducto(prod.p2id!)" title="Editar Producto">
+                    <i class="bi bi-pencil">Editar</i>
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="eliminar(prod.p2id!)" title="Dar de Baja">
+                    <i class="bi bi-trash">Eliminar</i>
+                </button>
+            </td>
+        </tr>
+        } @empty {
+        <tr>
+            <td colspan="6" class="text-center text-muted py-4">
+                No hay productos activos en el inventario.
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

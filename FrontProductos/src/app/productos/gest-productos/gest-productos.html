@@ -1,0 +1,57 @@
+<div class="card">
+    <div class="card-header">
+        <h2>{{ esEdicion ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+    </div>
+
+    <div class="card-body">
+        <form [formGroup]="frmProducto" (ngSubmit)="guardarProducto()">
+            
+            <div class="mb-3">
+                <label for="p2nombreproducto" class="form-label">Nombre del Producto</label>
+                <input type="text" id="p2nombreproducto" class="form-control" formControlName="p2nombreproducto" maxlength="100">
+                @if (frmProducto.get('p2nombreproducto')?.invalid && (frmProducto.get('p2nombreproducto')?.dirty || frmProducto.get('p2nombreproducto')?.touched)) {
+                    <div class="text-danger">El nombre del producto es obligatorio</div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="p2descripcion" class="form-label">Descripción</label>
+                <textarea id="p2descripcion" class="form-control" formControlName="p2descripcion"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="p2preciounitario" class="form-label">Precio Unitario</label>
+                    <input type="number" id="p2preciounitario" class="form-control" formControlName="p2preciounitario">
+                </div>
+                
+                @if (!esEdicion) {
+                    <div class="col-md-6 mb-3">
+                        <label for="p2stock" class="form-label">Stock Inicial</label>
+                        <input type="number" id="p2stock" class="form-control" formControlName="p2stock">
+                    </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="p1id" class="form-label">Proveedor</label>
+                <select id="p1id" class="form-select" formControlName="p1id">
+                    <option value="">Seleccione un proveedor...</option>
+                    @for (proveedor of listaProveedores; track proveedor.p1id) {
+                        <option [value]="proveedor.p1id">{{ proveedor.p1empresa }}</option>
+                    }
+                </select>
+                @if (frmProducto.get('p1id')?.invalid && (frmProducto.get('p1id')?.dirty || frmProducto.get('p1id')?.touched)) {
+                    <div class="text-danger">Debe asignar un proveedor al producto</div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-secondary" (click)="salir()">Cancelar</button>
+                <button type="submit" class="btn btn-primary" [disabled]="frmProducto.invalid">
+                    {{ esEdicion ? 'Guardar Cambios' : 'Registrar' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

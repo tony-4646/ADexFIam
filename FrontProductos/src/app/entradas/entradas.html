@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-between mb-3">
+    <h3>Historial de Entradas</h3>
+    <button class="btn btn-primary" (click)="nuevaEntrada()">
+        <i class="bi bi-plus-lg me-1"></i>
+        Registrar Ingreso
+    </button>
+</div>
+
+<table class="table table-responsive table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Fecha</th>
+            <th>Producto</th>
+            <th>Proveedor</th>
+            <th>Cantidad</th>
+            <th>Observaciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (ent of listadoEntradas; track ent.eid) {
+        <tr>
+            <td>{{ ent.efechaentrada | date:'short' }}</td>
+            <td class="fw-bold">{{ ent.producto }}</td>
+            <td>{{ ent.empresa_proveedor }}</td>
+            <td class="text-center text-primary fw-bold">+ {{ ent.ecantidad }}</td>
+            <td>{{ ent.eobservaciones || 'Sin observaciones' }}</td>
+        </tr>
+        } @empty {
+        <tr>
+            <td colspan="5" class="text-center text-muted py-4">
+                No se han registrado movimientos de entrada.
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

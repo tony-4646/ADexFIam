@@ -1,0 +1,51 @@
+<div class="app-container">
+  <aside class="sidebar shadow">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="bi bi-box-seam-fill text-primary fs-3"></i>
+        <span class="ms-2 fw-bold text-white">Gestor de Productos</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <small class="text-uppercase text-white fw-bold mb-3 d-block px-3">Gestión</small>
+      
+      <a class="nav-item" routerLink="/proveedores" routerLinkActive="active-item">
+        <i class="bi bi-person-badge"></i>
+        <span>Proveedores</span>
+      </a>
+
+      <a class="nav-item" routerLink="/productos" routerLinkActive="active-item">
+        <i class="bi bi-boxes"></i>
+        <span>Productos</span>
+      </a>
+
+      <a class="nav-item" routerLink="/entradas" routerLinkActive="active-item">
+        <i class="bi bi-arrow-down-right-square"></i>
+        <span>Entradas Stock</span>
+      </a>
+
+      <div class="divider"></div>
+      
+      <small class="text-uppercase text-white fw-bold mb-3 d-block px-3">Alertas</small>
+      <a class="nav-item text-danger-hover" routerLink="reportes/stock-bajo" routerLinkActive="active-item">
+        <i class="bi bi-exclamation-triangle"></i>
+        <span>Stock Bajo</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar bg-white shadow-sm px-4">
+      <div class="d-flex align-items-center">
+        <h5 class="m-0 text-muted">Panel de Administración</h5>
+      </div>
+    </header>
+
+    <main class="content-area p-4">
+      <div class="container-fluid">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

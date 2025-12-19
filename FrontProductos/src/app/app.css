@@ -1,0 +1,93 @@
+.app-container {
+  display: flex;
+  height: 100vh; 
+  width: 100vw;
+  overflow: hidden; 
+  background-color: #f8f9fa;
+}
+
+.sidebar {
+  width: 210px;
+  background: rgb(29, 29, 29); 
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #3d3d3d; 
+}
+
+.sidebar-header .fw-bold {
+  color: #ffffff !important;
+}
+
+.sidebar-nav {
+  padding: 1.5rem 0.8rem;
+  flex-grow: 1;
+  overflow-y: auto; 
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  margin-bottom: 5px;
+  color: #adadad; 
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.nav-item i {
+  font-size: 1.2rem;
+  margin-right: 12px;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1); 
+  color: #ffffff;
+}
+
+.active-item {
+  background-color: #0d6efd !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.divider {
+  height: 1px;
+  background: #3d3d3d;
+  margin: 1.5rem 0;
+}
+
+.main-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto; 
+}
+
+.top-bar {
+  height: 65px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 0 1.5rem;
+}
+
+.content-area {
+  padding: 2rem;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

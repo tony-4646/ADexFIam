@@ -1,0 +1,42 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Nueva Entrada de Inventario</h2>
+    </div>
+
+    <div class="card-body">
+        <form [formGroup]="frmEntrada" (ngSubmit)="guardarEntrada()">
+
+            <div class="mb-3">
+                <label for="ecantidad" class="form-label">Cantidad a Ingresar</label>
+                <input type="number" id="ecantidad" class="form-control" formControlName="ecantidad">
+                @if (frmEntrada.get('ecantidad')?.invalid && (frmEntrada.get('ecantidad')?.dirty ||
+                frmEntrada.get('ecantidad')?.touched)) {
+                <div class="text-danger">La cantidad debe ser mayor a 0</div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="p2id" class="form-label">Producto que ingresa</label>
+                <select id="p2id" class="form-select" formControlName="p2id">
+                    <option value="">Seleccione el producto...</option>
+                    @for (prod of listaProductos; track prod.p2id) {
+                    <option [value]="prod.p2id">{{ prod.p2nombreproducto }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="eobservaciones" class="form-label">Observaciones / Notas</label>
+                <textarea id="eobservaciones" class="form-control" formControlName="eobservaciones"
+                    placeholder="Ej: Pedido #1234, Proveedor envió extra..."></textarea>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-secondary" (click)="salir()">Cancelar</button>
+                <button type="submit" class="btn btn-success" [disabled]="frmEntrada.invalid">
+                    Registrar Entrada
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
